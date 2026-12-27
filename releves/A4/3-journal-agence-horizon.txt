@@ -1,0 +1,23 @@
+14:54:10.647 INFO  Application            : Starting Application v1.0.0 using Java 25.0.5.1 with PID 665113 (/home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source/agence/target/agence-1.0.0.jar started by boris-chein in /home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source)
+14:54:10.652 INFO  Application            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/home/boris-chein/Bureau/tp4%20gRPC/TP4-gRPC-sources-non-compilees/source/agence/target/agence-1.0.0.jar/!BOOT-INF/lib/netty-common-4.2.20.Final.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+14:54:11.907 INFO  NettyGrpcServerFactory : Registered gRPC service: hai704i.agence.v1.Agence
+14:54:11.907 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.reflection.v1.ServerReflection
+14:54:11.907 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.health.v1.Health
+14:54:12.038 INFO  GrpcServerLifecycle    : gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9202], port: 9202
+14:54:12.055 INFO  Application            : Started Application in 1.933 seconds (process running for 2.456)
+14:54:12.066 INFO  ConfigurationAgence    : Agence « Horizon Voyages » (identité horizon) prête sur le port 9202 : 4 hôtel(s) [peyrou=localhost:9101, saintroch=localhost:9102, arceaux=localhost:9103, antigone=localhost:9104], deadline par hôtel 2000 ms
+14:54:14.376 INFO  JournalAppels          : -> hai704i.agence.v1.Agence/RechercherOffres deadline=7565 ms
+14:54:14.477 INFO  ServiceAgenceGrpc      : RechercherOffres : Hôtel Antigone en échec (INJOIGNABLE) : hôtel injoignable (arrêté ou mauvaise adresse)
+14:54:16.435 INFO  ServiceAgenceGrpc      : RechercherOffres : Hôtel des Arceaux en échec (DELAI_DEPASSE) : pas de réponse dans le délai de 2000 ms
+14:54:16.437 INFO  JournalAppels          : <- hai704i.agence.v1.Agence/RechercherOffres OK
+14:54:16.439 INFO  ServiceAgenceGrpc      : RechercherOffres : 5 offre(s), 2 hôtel(s) en échec, terminé en 2045 ms
+14:54:18.364 INFO  GrpcServerLifecycle    : Completed gRPC server shutdown
+14:54:18.374 INFO  AnnuaireHotels         : canal vers l'hôtel peyrou fermé
+14:54:18.375 INFO  AnnuaireHotels         : canal vers l'hôtel saintroch fermé
+14:54:18.375 INFO  AnnuaireHotels         : canal vers l'hôtel arceaux fermé
+14:54:18.376 INFO  AnnuaireHotels         : canal vers l'hôtel antigone fermé

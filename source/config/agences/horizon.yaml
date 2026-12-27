@@ -1,0 +1,14 @@
+# Agence Horizon Voyages : même programme que Voyages Soleil, autre configuration.
+# Les hôtels lui consentent d'autres tarifs : la même chambre y a un autre prix.
+spring:
+  grpc.server.port: 9202
+
+agence:
+  identifiant: horizon
+  nom: Horizon Voyages
+  delai-hotel: 2s
+  hotels:
+    - { cle: peyrou,    nom: Hôtel du Peyrou,   cible: "localhost:9101", secret: demo-horizon-peyrou }
+    - { cle: saintroch, nom: Hôtel Saint-Roch,  cible: "localhost:9102", secret: demo-horizon-saintroch }
+    - { cle: arceaux,   nom: Hôtel des Arceaux, cible: "localhost:9103", secret: demo-horizon-arceaux }
+    - { cle: antigone,  nom: Hôtel Antigone,    cible: "localhost:9104", secret: demo-horizon-antigone }

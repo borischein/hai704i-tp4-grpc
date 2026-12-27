@@ -1,0 +1,6 @@
+I1227 14:59:00.937779  668644 ssl_transport_security.cc:2696] Handshake failed with error SSL_ERROR_SSL: error:100000f7:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
+I1227 14:59:00.943045  668648 ssl_transport_security.cc:2696] Handshake failed with error SSL_ERROR_SSL: error:100000f7:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER
+échec de la réflexion (niveau transport ou serveur) :
+<- statut (+0.000 s) : UNAVAILABLE
+   description : failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50051: Tls handshake failed (TSI_PROTOCOL_FAILURE): SSL_ERROR_SSL: error:100000f7:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER: OK
+

@@ -1,0 +1,16 @@
+# Agence Voyages Soleil.
+# java -jar agence/target/agence-1.0.0.jar --spring.config.additional-location=file:config/agences/soleil.yaml
+# Ajouter un hôtel : une entrée de plus sous « hotels », sans recompiler.
+spring:
+  grpc.server.port: 9201
+
+agence:
+  identifiant: soleil          # l'identité présentée aux hôtels (x-agence-id)
+  nom: Voyages Soleil
+  delai-hotel: 2s              # deadline de chaque appel à un hôtel
+  # Secrets de démonstration, propres à chaque hôtel (x-agence-secret) ; jamais de vrais secrets.
+  hotels:
+    - { cle: peyrou,    nom: Hôtel du Peyrou,   cible: "localhost:9101", secret: demo-soleil-peyrou }
+    - { cle: saintroch, nom: Hôtel Saint-Roch,  cible: "localhost:9102", secret: demo-soleil-saintroch }
+    - { cle: arceaux,   nom: Hôtel des Arceaux, cible: "localhost:9103", secret: demo-soleil-arceaux }
+    - { cle: antigone,  nom: Hôtel Antigone,    cible: "localhost:9104", secret: demo-soleil-antigone }

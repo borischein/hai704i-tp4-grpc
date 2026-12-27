@@ -1,0 +1,17 @@
+# Hôtel Antigone : configuré chez les agences, mais NON démarré dans la démonstration
+# (l'hôtel « arrêté » de l'étape A4). Il se lance comme les autres pour vérifier le contraire.
+spring:
+  grpc.server.port: 9104
+  datasource.url: jdbc:h2:file:./donnees/antigone
+
+hotel:
+  code: ANT
+  nom: Hôtel Antigone
+  categorie: 3
+  adresse: { pays: France, ville: Montpellier, rue: Place du Nombre d'Or, numero: "1" }
+  lenteur: 0ms
+  chambres:
+    - { numero: "A1", type: Double, lits: 2, prix-base-centimes: 9500, photo: "classpath:photos/double.jpg" }
+  agences:
+    - { id: soleil,  secret: demo-soleil-antigone,  tarif-pourcent: 90 }
+    - { id: horizon, secret: demo-horizon-antigone, tarif-pourcent: 100 }

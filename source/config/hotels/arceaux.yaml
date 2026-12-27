@@ -1,0 +1,19 @@
+# Hôtel des Arceaux : l'hôtel LENT de la démonstration.
+# lenteur: 4s dépasse la deadline des agences (2 s) : l'agence le signale en DELAI_DEPASSE.
+# Pour un hôtel lent mais dans les temps (étape A5) : --hotel.lenteur=1s
+spring:
+  grpc.server.port: 9103
+  datasource.url: jdbc:h2:file:./donnees/arceaux
+
+hotel:
+  code: ARC
+  nom: Hôtel des Arceaux
+  categorie: 2
+  adresse: { pays: France, ville: Montpellier, rue: Boulevard des Arceaux, numero: "40" }
+  lenteur: 4s
+  chambres:
+    - { numero: "1", type: Double, lits: 2, prix-base-centimes: 6500, photo: "classpath:photos/double.jpg" }
+    - { numero: "2", type: Twin,   lits: 2, prix-base-centimes: 6800, photo: "classpath:photos/twin.jpg" }
+  agences:
+    - { id: soleil,  secret: demo-soleil-arceaux,  tarif-pourcent: 95 }
+    - { id: horizon, secret: demo-horizon-arceaux, tarif-pourcent: 100 }

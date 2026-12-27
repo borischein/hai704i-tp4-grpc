@@ -1,0 +1,64 @@
+14:53:06.031 INFO  Application            : Starting Application v1.0.0 using Java 25.0.5.1 with PID 663811 (/home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar started by boris-chein in /home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source)
+14:53:06.035 INFO  Application            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/home/boris-chein/Bureau/tp4%20gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar/!BOOT-INF/lib/netty-common-4.2.20.Final.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+14:53:10.250 INFO  NettyGrpcServerFactory : Registered gRPC service: hai704i.hotel.v1.Hotel
+14:53:10.251 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.reflection.v1.ServerReflection
+14:53:10.251 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.health.v1.Health
+14:53:10.370 INFO  GrpcServerLifecycle    : gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9101], port: 9101
+14:53:10.378 INFO  Application            : Started Application in 4.986 seconds (process running for 5.624)
+14:53:10.722 INFO  ConfigurationHotel     : Hôtel « Hôtel du Peyrou » (PEY) prêt sur le port 9101 : 4 chambre(s), agences partenaires [soleil, horizon], lenteur simulée 0 ms, 0 réservation(s) en base (jdbc:h2:file:/tmp/releves-tp4.ApXXFl/donnees/peyrou)
+14:53:12.056 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4979 ms
+14:53:12.194 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:12.205 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/RechercherOffres agence=- deadline=10099 ms
+14:53:12.211 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/RechercherOffres UNAUTHENTICATED : identité de l'agence absente (métadonnées x-agence-id et x-agence-secret)
+14:53:12.396 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:12.398 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:12.402 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/RechercherOffres agence=soleil deadline=10099 ms
+14:53:12.404 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/RechercherOffres UNAUTHENTICATED : agence inconnue ou secret invalide : soleil
+14:53:12.590 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:12.592 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:12.595 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/RechercherOffres agence=soleil deadline=10099 ms
+14:53:12.744 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/RechercherOffres OK
+14:53:12.924 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:12.925 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:12.929 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/RechercherOffres agence=horizon deadline=10099 ms
+14:53:12.935 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/RechercherOffres OK
+14:53:13.120 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:13.121 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:13.124 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=10099 ms
+14:53:13.227 INFO  ServiceHotelGrpc       : Reserver : PEY-00001 pour O-102-20270115-20270118-2 (agence soleil, id_demande releve-1)
+14:53:13.229 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver OK
+14:53:13.425 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:13.427 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:13.431 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=10099 ms
+14:53:13.438 INFO  ServiceHotelGrpc       : Reserver : PEY-00001 pour O-102-20270115-20270118-2 (agence soleil, id_demande releve-1)
+14:53:13.438 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver OK
+14:53:13.638 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:13.640 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:13.644 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=10099 ms
+14:53:13.650 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver FAILED_PRECONDITION : chambre 102 déjà réservée pour au moins une nuit du 2027-01-15 au 2027-01-18
+14:53:20.705 INFO  GrpcServerLifecycle    : Completed gRPC server shutdown
+=== hôtel du Peyrou arrêté, puis relancé ===
+14:53:22.587 INFO  Application            : Starting Application v1.0.0 using Java 25.0.5.1 with PID 664282 (/home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar started by boris-chein in /home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source)
+14:53:22.593 INFO  Application            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/home/boris-chein/Bureau/tp4%20gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar/!BOOT-INF/lib/netty-common-4.2.20.Final.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+14:53:26.890 INFO  NettyGrpcServerFactory : Registered gRPC service: hai704i.hotel.v1.Hotel
+14:53:26.891 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.reflection.v1.ServerReflection
+14:53:26.891 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.health.v1.Health
+14:53:27.038 INFO  GrpcServerLifecycle    : gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9101], port: 9101
+14:53:27.049 INFO  Application            : Started Application in 5.086 seconds (process running for 5.781)
+14:53:27.413 INFO  ConfigurationHotel     : Hôtel « Hôtel du Peyrou » (PEY) prêt sur le port 9101 : 4 chambre(s), agences partenaires [horizon, soleil], lenteur simulée 0 ms, 1 réservation(s) en base (jdbc:h2:file:/tmp/releves-tp4.ApXXFl/donnees/peyrou)
+14:53:28.583 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4977 ms
+14:53:28.726 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:28.737 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=9999 ms
+14:53:28.868 INFO  ServiceHotelGrpc       : Reserver : PEY-00001 pour O-102-20270115-20270118-2 (agence soleil, id_demande releve-1)
+14:53:28.877 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver OK
+14:53:42.584 INFO  GrpcServerLifecycle    : Completed gRPC server shutdown

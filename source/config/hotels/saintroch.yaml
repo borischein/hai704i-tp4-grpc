@@ -1,0 +1,20 @@
+# Hôtel Saint-Roch : second hôtel « normal ».
+# L'agence horizon y est partenaire pour chercher et consulter, mais pas pour réserver
+# (peut-reserver: false) : c'est le cas PERMISSION_DENIED de la démonstration.
+spring:
+  grpc.server.port: 9102
+  datasource.url: jdbc:h2:file:./donnees/saintroch
+
+hotel:
+  code: SRO
+  nom: Hôtel Saint-Roch
+  categorie: 3
+  adresse: { pays: France, ville: Montpellier, rue: Rue de la Loge, numero: "5 bis" }
+  lenteur: 0ms
+  chambres:
+    - { numero: "11", type: Double,    lits: 2, prix-base-centimes: 9000,  photo: "classpath:photos/double.jpg" }
+    - { numero: "12", type: Familiale, lits: 4, prix-base-centimes: 15000, photo: "classpath:photos/suite.jpg", petit-dejeuner-inclus: true }
+    - { numero: "21", type: Simple,    lits: 1, prix-base-centimes: 6000,  photo: "classpath:photos/simple.jpg" }
+  agences:
+    - { id: soleil,  secret: demo-soleil-saintroch,  tarif-pourcent: 92 }
+    - { id: horizon, secret: demo-horizon-saintroch, tarif-pourcent: 100, peut-reserver: false }

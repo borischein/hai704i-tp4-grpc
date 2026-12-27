@@ -1,0 +1,126 @@
+// Contrat du service d'une agence de voyage, appelé par le comparateur (TP 4, HAI704I).
+//
+// Indépendant du contrat de l'hôtel : le comparateur ne connaît ni les hôtels ni leurs types,
+// et l'agence peut faire évoluer ses messages sans attendre les hôtels (et inversement).
+// Aucune métadonnée exigée : le comparateur est un client public de l'agence.
+syntax = "proto3";
+
+package hai704i.agence.v1;
+
+import "google/type/date.proto";
+
+option java_multiple_files = true;
+option java_package = "hai704i.agence.contrat.v1";
+option java_outer_classname = "AgenceProto";
+
+service Agence {
+  // FLUX SERVEUR : l'agence interroge ses hôtels en parallèle et envoie chaque offre
+  // dès que l'hôtel qui la propose a répondu, sans attendre le plus lent.
+  // Un hôtel en échec est signalé DANS le flux (EchecHotel), au moment où il échoue.
+  // Le flux se termine par OK quand chaque hôtel a répondu ou échoué.
+  rpc RechercherOffres(RechercherOffresRequete) returns (stream EvenementRecherche);
+
+  // Le détail d'une offre de l'agence.
+  rpc ConsulterOffre(ConsulterOffreRequete) returns (ConsulterOffreReponse);
+
+  // La photo de la chambre d'une offre.
+  rpc ObtenirPhoto(ObtenirPhotoRequete) returns (ObtenirPhotoReponse);
+
+  // Réserve une offre ; l'agence transmet id_demande telle quelle à l'hôtel :
+  // rejouer la même demande depuis le comparateur ne crée pas de doublon.
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+// ------------------------------------------------------------------ types communs
+
+message Sejour {
+  google.type.Date arrivee = 1;
+  google.type.Date depart = 2;   // exclu
+  int32 personnes = 3;
+}
+
+message Adresse {
+  string pays = 1;
+  string ville = 2;
+  string rue = 3;
+  string numero = 4;
+}
+
+message InfosHotel {
+  string nom = 1;
+  int32 categorie = 2;
+  Adresse adresse = 3;
+}
+
+message Offre {
+  string id = 1;                   // « <hôtel>:<id de l'hôtel> » : unique pour l'agence, opaque pour le comparateur
+  InfosHotel hotel = 2;
+  string type_chambre = 3;
+  int32 lits = 4;
+  Sejour sejour = 5;
+  int32 nuits = 6;
+  int64 prix_sejour_centimes = 7;  // prix consenti à CETTE agence, en centimes d'euro
+}
+
+enum CauseEchec {
+  CAUSE_ECHEC_UNSPECIFIED = 0;
+  CAUSE_ECHEC_INJOIGNABLE = 1;     // l'hôtel ne répond pas du tout (arrêté, mauvais port)
+  CAUSE_ECHEC_DELAI_DEPASSE = 2;   // l'hôtel n'a pas répondu dans le délai de l'agence
+  CAUSE_ECHEC_REFUS = 3;           // l'hôtel a refusé l'agence ou la demande
+  CAUSE_ECHEC_ERREUR = 4;          // erreur de l'hôtel, ou statut imprévu
+}
+
+message EchecHotel {
+  string hotel = 1;                // le nom sous lequel l'agence connaît l'hôtel
+  CauseEchec cause = 2;
+  string detail = 3;               // pour l'humain
+}
+
+// Un événement du flux de recherche : une offre OU un hôtel en échec, jamais les deux.
+message EvenementRecherche {
+  oneof evenement {
+    Offre offre = 1;
+    EchecHotel echec = 2;
+  }
+}
+
+message Personne {
+  string nom = 1;
+  string prenom = 2;
+}
+
+// ------------------------------------------------------------------ un message par méthode
+
+message RechercherOffresRequete {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;  // absent : pas de plafond
+}
+
+message ConsulterOffreRequete {
+  string offre_id = 1;
+}
+
+message ConsulterOffreReponse {
+  Offre offre = 1;
+}
+
+message ObtenirPhotoRequete {
+  string offre_id = 1;
+}
+
+message ObtenirPhotoReponse {
+  bytes contenu = 1;
+  string type_media = 2;
+}
+
+message ReserverRequete {
+  string id_demande = 1;           // clé d'idempotence choisie par le comparateur, transmise à l'hôtel
+  string offre_id = 2;
+  Personne client = 3;
+}
+
+message ReserverReponse {
+  string reference = 1;
+  Offre offre = 2;
+  Personne client = 3;
+}

@@ -1,0 +1,8 @@
+-> /hai704i.bonjour.v1.Accueil/SaluerPlusieursFois  (flux serveur, deadline 5 s, texte clair)
+   requête : {"prenom": "Ada", "nombre": 10, "intervalle_ms": 2000}
+<- message 1 (+0.003 s) : {"message": "Bonjour n° 1, Ada !", "rang": 1}
+<- message 2 (+2.005 s) : {"message": "Bonjour n° 2, Ada !", "rang": 2}
+<- message 3 (+4.007 s) : {"message": "Bonjour n° 3, Ada !", "rang": 3}
+<- statut (+5.004 s) : DEADLINE_EXCEEDED
+   description : Stream removed (Deadline Exceeded)
+

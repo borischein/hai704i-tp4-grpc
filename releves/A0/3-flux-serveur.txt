@@ -1,0 +1,9 @@
+-> /hai704i.bonjour.v1.Accueil/SaluerPlusieursFois  (flux serveur, deadline 10 s, texte clair)
+   requête : {"prenom": "Ada", "nombre": 5, "intervalle_ms": 500}
+<- message 1 (+0.005 s) : {"message": "Bonjour n° 1, Ada !", "rang": 1}
+<- message 2 (+0.508 s) : {"message": "Bonjour n° 2, Ada !", "rang": 2}
+<- message 3 (+1.009 s) : {"message": "Bonjour n° 3, Ada !", "rang": 3}
+<- message 4 (+1.510 s) : {"message": "Bonjour n° 4, Ada !", "rang": 4}
+<- message 5 (+2.012 s) : {"message": "Bonjour n° 5, Ada !", "rang": 5}
+<- statut (+2.013 s) : OK
+

@@ -1,0 +1,12 @@
+# Agence « intruse » : se présente comme soleil, avec de FAUX secrets.
+# Sert à montrer le refus d'une agence au secret erroné (UNAUTHENTICATED côté hôtel).
+spring:
+  grpc.server.port: 9203
+
+agence:
+  identifiant: soleil
+  nom: Agence intruse
+  delai-hotel: 2s
+  hotels:
+    - { cle: peyrou,    nom: Hôtel du Peyrou,  cible: "localhost:9101", secret: secret-errone }
+    - { cle: saintroch, nom: Hôtel Saint-Roch, cible: "localhost:9102", secret: secret-errone }

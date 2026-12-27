@@ -1,0 +1,25 @@
+14:53:30.162 INFO  Application            : Starting Application v1.0.0 using Java 25.0.5.1 with PID 664437 (/home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar started by boris-chein in /home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source)
+14:53:30.167 INFO  Application            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/home/boris-chein/Bureau/tp4%20gRPC/TP4-gRPC-sources-non-compilees/source/hotel/target/hotel-1.0.0.jar/!BOOT-INF/lib/netty-common-4.2.20.Final.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+14:53:34.177 INFO  NettyGrpcServerFactory : Registered gRPC service: hai704i.hotel.v1.Hotel
+14:53:34.177 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.reflection.v1.ServerReflection
+14:53:34.177 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.health.v1.Health
+14:53:34.322 INFO  GrpcServerLifecycle    : gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9103], port: 9103
+14:53:34.334 INFO  Application            : Started Application in 4.784 seconds (process running for 5.401)
+14:53:34.709 INFO  ConfigurationHotel     : Hôtel « Hôtel des Arceaux » (ARC) prêt sur le port 9103 : 2 chambre(s), agences partenaires [soleil, horizon], lenteur simulée 2000 ms, 0 réservation(s) en base (jdbc:h2:file:/tmp/releves-tp4.ApXXFl/donnees/arceaux)
+14:53:35.743 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4978 ms
+14:53:35.895 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:35.903 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=1009 ms
+14:53:38.132 INFO  ServiceHotelGrpc       : Reserver : ARC-00001 pour O-1-20270115-20270118-2 (agence soleil, id_demande releve-lent)
+14:53:38.142 INFO  ServiceHotelGrpc       : réponse prête mais abandonnée : l'appel est déjà annulé
+14:53:38.142 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver annulé (deadline dépassée ou client parti)
+14:53:40.127 INFO  JournalAppels          : -> grpc.reflection.v1.ServerReflection/ServerReflectionInfo agence=- deadline=4999 ms
+14:53:40.128 INFO  JournalAppels          : <- grpc.reflection.v1.ServerReflection/ServerReflectionInfo OK
+14:53:40.131 INFO  JournalAppels          : -> hai704i.hotel.v1.Hotel/Reserver agence=soleil deadline=5009 ms
+14:53:42.142 INFO  ServiceHotelGrpc       : Reserver : ARC-00001 pour O-1-20270115-20270118-2 (agence soleil, id_demande releve-lent)
+14:53:42.143 INFO  JournalAppels          : <- hai704i.hotel.v1.Hotel/Reserver OK
+14:53:42.954 INFO  GrpcServerLifecycle    : Completed gRPC server shutdown

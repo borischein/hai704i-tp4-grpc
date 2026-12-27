@@ -1,0 +1,14 @@
+-> /hai704i.hotel.v1.Hotel/RechercherOffres  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: demo-soleil-peyrou
+   requête : {"sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}}
+<- réponse (+0.153 s) : {"hotel": {"nom": "Hôtel du Peyrou", "categorie": 4, "adresse": {"pays": "France", "ville": "Montpellier", "rue": "Rue Foch", "numero": "12"}}, "offres": [{"id": "O-201-20270115-20270118-2", "type_chambre": "Twin", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "28350"}, {"id": "O-102-20270115-20270118-2", "type_chambre": "Double", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "29700", "petit_dejeuner_inclus": true}, {"id": "O-301-20270115-20270118-2", "type_chambre": "Suite", "lits": 4, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "59400", "petit_dejeuner_inclus": true}]}
+<- statut : OK
+
+-> /hai704i.hotel.v1.Hotel/RechercherOffres  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: horizon
+   métadonnée x-agence-secret: demo-horizon-peyrou
+   requête : {"sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}}
+<- réponse (+0.009 s) : {"hotel": {"nom": "Hôtel du Peyrou", "categorie": 4, "adresse": {"pays": "France", "ville": "Montpellier", "rue": "Rue Foch", "numero": "12"}}, "offres": [{"id": "O-201-20270115-20270118-2", "type_chambre": "Twin", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "33075"}, {"id": "O-102-20270115-20270118-2", "type_chambre": "Double", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "34650", "petit_dejeuner_inclus": true}, {"id": "O-301-20270115-20270118-2", "type_chambre": "Suite", "lits": 4, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "69300", "petit_dejeuner_inclus": true}]}
+<- statut : OK
+

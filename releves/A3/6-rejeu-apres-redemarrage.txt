@@ -1,0 +1,8 @@
+=== hôtel du Peyrou arrêté, puis relancé ===
+-> /hai704i.hotel.v1.Hotel/Reserver  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: demo-soleil-peyrou
+   requête : {"id_demande": "releve-1", "offre_id": "O-102-20270115-20270118-2", "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- réponse (+0.145 s) : {"reference": "PEY-00001", "hotel": {"nom": "Hôtel du Peyrou", "categorie": 4, "adresse": {"pays": "France", "ville": "Montpellier", "rue": "Rue Foch", "numero": "12"}}, "offre": {"id": "O-102-20270115-20270118-2", "type_chambre": "Double", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "29700", "petit_dejeuner_inclus": true}, "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- statut : OK
+

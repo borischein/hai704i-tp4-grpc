@@ -1,0 +1,7 @@
+-> /hai704i.hotel.v1.Hotel/Reserver  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: demo-soleil-peyrou
+   requête : {"id_demande": "releve-2", "offre_id": "O-102-20270115-20270118-2", "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- statut (+0.009 s) : FAILED_PRECONDITION
+   description : chambre 102 déjà réservée pour au moins une nuit du 2027-01-15 au 2027-01-18
+

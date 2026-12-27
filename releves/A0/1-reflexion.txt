@@ -1,0 +1,7 @@
+hai704i.bonjour.v1.Accueil
+grpc.reflection.v1.ServerReflection
+
+service hai704i.bonjour.v1.Accueil :
+  rpc Saluer(hai704i.bonjour.v1.SaluerRequete) returns (hai704i.bonjour.v1.SaluerReponse)
+  rpc SaluerPlusieursFois(hai704i.bonjour.v1.SaluerPlusieursFoisRequete) returns (stream hai704i.bonjour.v1.SaluerReponse)
+

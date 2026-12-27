@@ -1,0 +1,29 @@
+
+Configuration : /tmp/releves-tp4.LY0q3s/soleil.properties ; deadline recherche 8000 ms, autres appels 5000 ms (texte clair)
+Comparateur -- agences : Voyages Soleil
+Tapez « aide » pour la liste des commandes.
+> chercher
+arrivée (AAAA-MM-JJ) : 2027-01-15
+départ (AAAA-MM-JJ) : 2027-01-18
+personnes : 2
+prix maximal du séjour en euros (vide : aucun) : 
+s'arrêter après combien d'offres ? (0 : toutes) : 0
++ 0,614s  [Voyages Soleil] Hôtel Antigone sans réponse : injoignable -- hôtel injoignable (arrêté ou mauvaise adresse)
++ 0,621s  [Voyages Soleil] Hôtel des Arceaux sans réponse : injoignable -- hôtel injoignable (arrêté ou mauvaise adresse)
++ 0,645s  [Voyages Soleil] Hôtel du Peyrou ****, Twin 2 lit(s), 3 nuit(s) : 283,50 EUR
++ 0,677s  [Voyages Soleil] Hôtel du Peyrou ****, Double 2 lit(s), 3 nuit(s) : 297,00 EUR
++ 0,678s  [Voyages Soleil] Hôtel du Peyrou ****, Suite 4 lit(s), 3 nuit(s) : 594,00 EUR
++ 0,821s  [Voyages Soleil] Hôtel Saint-Roch ***, Double 2 lit(s), 3 nuit(s) : 248,40 EUR
++ 0,825s  [Voyages Soleil] Hôtel Saint-Roch ***, Familiale 4 lit(s), 3 nuit(s) : 414,00 EUR
++ 0,827s  [Voyages Soleil] terminée
+Classement par prix (5 offre(s)) :
+  [1]     248,40 EUR  Hôtel Saint-Roch     Double    2 lit(s)  via Voyages Soleil
+  [2]     283,50 EUR  Hôtel du Peyrou      Twin      2 lit(s)  via Voyages Soleil
+  [3]     297,00 EUR  Hôtel du Peyrou      Double    2 lit(s)  via Voyages Soleil
+  [4]     414,00 EUR  Hôtel Saint-Roch     Familiale 4 lit(s)  via Voyages Soleil
+  [5]     594,00 EUR  Hôtel du Peyrou      Suite     4 lit(s)  via Voyages Soleil
+Sans réponse :
+  - Hôtel Antigone (via Voyages Soleil) : injoignable -- hôtel injoignable (arrêté ou mauvaise adresse)
+  - Hôtel des Arceaux (via Voyages Soleil) : injoignable -- hôtel injoignable (arrêté ou mauvaise adresse)
+> quitter
+Canaux fermés. Au revoir.

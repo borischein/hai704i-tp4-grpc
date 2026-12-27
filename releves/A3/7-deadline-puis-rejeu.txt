@@ -1,0 +1,14 @@
+-> /hai704i.hotel.v1.Hotel/Reserver  (unaire, deadline 1 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: demo-soleil-arceaux
+   requête : {"id_demande": "releve-lent", "offre_id": "O-1-20270115-20270118-2", "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- statut (+1.004 s) : DEADLINE_EXCEEDED
+   description : Deadline Exceeded
+
+-> /hai704i.hotel.v1.Hotel/Reserver  (unaire, deadline 5 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: demo-soleil-arceaux
+   requête : {"id_demande": "releve-lent", "offre_id": "O-1-20270115-20270118-2", "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- réponse (+2.015 s) : {"reference": "ARC-00001", "hotel": {"nom": "Hôtel des Arceaux", "categorie": 2, "adresse": {"pays": "France", "ville": "Montpellier", "rue": "Boulevard des Arceaux", "numero": "40"}}, "offre": {"id": "O-1-20270115-20270118-2", "type_chambre": "Double", "lits": 2, "sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}, "nuits": 3, "prix_sejour_centimes": "18525"}, "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- statut : OK
+

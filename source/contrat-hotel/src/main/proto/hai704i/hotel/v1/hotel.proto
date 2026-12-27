@@ -1,0 +1,118 @@
+// Contrat du service d'un hôtel (TP 4, HAI704I).
+//
+// Ce que le contrat NE dit PAS, et qui voyage en métadonnées à CHAQUE appel :
+//   x-agence-id      l'identifiant de l'agence partenaire qui appelle
+//   x-agence-secret  le secret que l'hôtel a attribué à cette agence
+// Absentes, agence inconnue ou secret faux : UNAUTHENTICATED.
+// Agence connue mais opération non permise (réservation) : PERMISSION_DENIED.
+syntax = "proto3";
+
+// Paquet Protobuf : nomme le service sur le fil (/hai704i.hotel.v1.Hotel/RechercherOffres).
+// Le « v1 » annonce qu'une version incompatible s'appellerait v2 et coexisterait avec celle-ci.
+package hai704i.hotel.v1;
+
+// Une date de séjour est une date CIVILE (sans heure ni fuseau) : google.type.Date, pas un Timestamp.
+import "google/type/date.proto";
+
+// Options Java : elles ne concernent que le code engendré, jamais le fil.
+option java_multiple_files = true;
+option java_package = "hai704i.hotel.contrat.v1";
+option java_outer_classname = "HotelProto";
+
+// Le service qu'un hôtel expose à ses agences partenaires.
+service Hotel {
+  // Les chambres libres pour un séjour, au tarif de l'agence qui appelle.
+  // Unaire : quelques offres par hôtel, une réponse bornée ; une liste vide n'est pas une erreur.
+  rpc RechercherOffres(RechercherOffresRequete) returns (RechercherOffresReponse);
+
+  // Le détail d'une offre, par son identifiant.
+  rpc ConsulterOffre(ConsulterOffreRequete) returns (ConsulterOffreReponse);
+
+  // La photo de la chambre d'une offre, à part : la recherche reste légère,
+  // et seule l'offre qui intéresse fait voyager quelques centaines de Ko.
+  rpc ObtenirPhoto(ObtenirPhotoRequete) returns (ObtenirPhotoReponse);
+
+  // Réserve une offre. Rejouable sans doublon : la même id_demande rend la même réservation.
+  rpc Reserver(ReserverRequete) returns (ReserverReponse);
+}
+
+// ------------------------------------------------------------------ types communs
+
+message Sejour {
+  google.type.Date arrivee = 1;  // première nuit
+  google.type.Date depart = 2;   // jour du départ, exclu : nuits = depart - arrivee
+  int32 personnes = 3;           // au moins 1
+}
+
+message Adresse {
+  string pays = 1;
+  string ville = 2;
+  string rue = 3;
+  string numero = 4;             // « 12 », « 12 bis » : du texte, pas un entier
+}
+
+message InfosHotel {
+  string nom = 1;
+  int32 categorie = 2;           // nombre d'étoiles, de 1 à 5
+  Adresse adresse = 3;
+}
+
+message Offre {
+  string id = 1;                   // opaque : seul l'hôtel l'interprète
+  string type_chambre = 2;         // « Double », « Suite »...
+  int32 lits = 3;
+  Sejour sejour = 4;
+  int32 nuits = 5;
+  int64 prix_sejour_centimes = 6;  // prix du séjour POUR l'agence appelante, en centimes d'euro ; jamais un double
+  // Ajout de l'étape A7 : nouveau champ, nouveau numéro. Compatible : une agence construite
+  // avant l'ajout reçoit le champ 7, ne le connaît pas, le garde sans le lire, et continue.
+  bool petit_dejeuner_inclus = 7;
+}
+
+message Personne {
+  string nom = 1;
+  string prenom = 2;
+}
+
+// ------------------------------------------------------------------ un message par méthode
+
+message RechercherOffresRequete {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;  // absent : pas de plafond (0 serait un plafond à 0 €)
+}
+
+message RechercherOffresReponse {
+  InfosHotel hotel = 1;                  // ce dont l'agence a besoin pour présenter les offres
+  repeated Offre offres = 2;             // jamais null ; vide : aucune chambre libre
+}
+
+message ConsulterOffreRequete {
+  string offre_id = 1;
+}
+
+message ConsulterOffreReponse {
+  InfosHotel hotel = 1;
+  Offre offre = 2;
+}
+
+message ObtenirPhotoRequete {
+  string offre_id = 1;
+}
+
+message ObtenirPhotoReponse {
+  bytes contenu = 1;                     // les octets de l'image, tels quels (pas de base64 sur le fil)
+  string type_media = 2;                 // « image/jpeg », « image/png »
+}
+
+message ReserverRequete {
+  string id_demande = 1;                 // clé d'idempotence choisie par l'appelant, réutilisée telle quelle au rejeu
+  string offre_id = 2;
+  Personne client = 3;                   // la personne principale ; aucune donnée de paiement
+}
+
+message ReserverReponse {
+  string reference = 1;                  // « PEY-00001 »
+  InfosHotel hotel = 2;
+  Offre offre = 3;
+  Personne client = 4;
+}

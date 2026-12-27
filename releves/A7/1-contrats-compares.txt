@@ -1,0 +1,9 @@
+=== ancien contrat, puis nouveau contrat (changement compatible)
+68a69
+>   bool petit_dejeuner_inclus = 7;
+
+=== nouveau contrat, puis copie renumérotée (changement cassant)
+66c66
+<   int64 prix_sejour_centimes = 6;  // prix du séjour POUR l'agence appelante, en centimes d'euro ; jamais un double
+---
+>   int64 prix_sejour_centimes = 16;  // prix du séjour POUR l'agence appelante, en centimes d'euro ; jamais un double

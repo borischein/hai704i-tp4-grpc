@@ -1,0 +1,7 @@
+-> /hai704i.hotel.v1.Hotel/Reserver  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: horizon
+   métadonnée x-agence-secret: demo-horizon-saintroch
+   requête : {"id_demande": "releve-3", "offre_id": "O-11-20270115-20270118-2", "client": {"nom": "Lovelace", "prenom": "Ada"}}
+<- statut (+0.013 s) : PERMISSION_DENIED
+   description : l'agence horizon n'est pas autorisée à réserver dans cet hôtel
+

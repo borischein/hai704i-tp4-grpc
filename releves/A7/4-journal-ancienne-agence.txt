@@ -1,0 +1,23 @@
+14:56:14.067 INFO  Application            : Starting Application v1.0.0 using Java 25.0.5.1 with PID 666713 (/tmp/releves-tp4.LY0q3s/ancien/agence/target/agence-1.0.0.jar started by boris-chein in /home/boris-chein/Bureau/tp4 gRPC/TP4-gRPC-sources-non-compilees/source)
+14:56:14.072 INFO  Application            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/tmp/releves-tp4.LY0q3s/ancien/agence/target/agence-1.0.0.jar/!BOOT-INF/lib/netty-common-4.2.20.Final.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+14:56:15.344 INFO  NettyGrpcServerFactory : Registered gRPC service: hai704i.agence.v1.Agence
+14:56:15.344 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.reflection.v1.ServerReflection
+14:56:15.344 INFO  NettyGrpcServerFactory : Registered gRPC service: grpc.health.v1.Health
+14:56:15.446 INFO  GrpcServerLifecycle    : gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9201], port: 9201
+14:56:15.454 INFO  Application            : Started Application in 1.982 seconds (process running for 2.526)
+14:56:15.460 INFO  ConfigurationAgence    : Agence « Voyages Soleil » (identité soleil) prête sur le port 9201 : 4 hôtel(s) [peyrou=localhost:9101, saintroch=localhost:9102, arceaux=localhost:9103, antigone=localhost:9104], deadline par hôtel 2000 ms
+14:56:18.074 INFO  JournalAppels          : -> hai704i.agence.v1.Agence/RechercherOffres deadline=7617 ms
+14:56:18.176 INFO  ServiceAgenceGrpc      : RechercherOffres : Hôtel Antigone en échec (INJOIGNABLE) : hôtel injoignable (arrêté ou mauvaise adresse)
+14:56:18.189 INFO  ServiceAgenceGrpc      : RechercherOffres : Hôtel des Arceaux en échec (INJOIGNABLE) : hôtel injoignable (arrêté ou mauvaise adresse)
+14:56:18.426 INFO  JournalAppels          : <- hai704i.agence.v1.Agence/RechercherOffres OK
+14:56:18.427 INFO  ServiceAgenceGrpc      : RechercherOffres : 5 offre(s), 2 hôtel(s) en échec, terminé en 339 ms
+14:56:19.554 INFO  GrpcServerLifecycle    : Completed gRPC server shutdown
+14:56:19.559 INFO  AnnuaireHotels         : canal vers l'hôtel peyrou fermé
+14:56:19.559 INFO  AnnuaireHotels         : canal vers l'hôtel saintroch fermé
+14:56:19.559 INFO  AnnuaireHotels         : canal vers l'hôtel arceaux fermé
+14:56:19.560 INFO  AnnuaireHotels         : canal vers l'hôtel antigone fermé

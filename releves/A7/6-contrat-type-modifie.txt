@@ -1,0 +1,5 @@
+=== nouveau contrat, puis copie au type modifié (changement cassant)
+66c66
+<   int64 prix_sejour_centimes = 6;  // prix du séjour POUR l'agence appelante, en centimes d'euro ; jamais un double
+---
+>   string prix_sejour_centimes = 6;  // prix du séjour POUR l'agence appelante, en centimes d'euro ; jamais un double

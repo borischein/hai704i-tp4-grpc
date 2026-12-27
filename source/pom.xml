@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TP 4 (HAI704I) : hôtels, agences et comparateur en gRPC.
+
+  Cinq modules, construits ensemble depuis ce dossier, exécutés en processus séparés :
+    contrat-hotel   le .proto de l'hôtel et le code qu'on en engendre (aucune classe écrite à la main)
+    contrat-agence  le .proto de l'agence et le code qu'on en engendre
+    hotel           serveur gRPC (Spring Boot 4.1, démarreur gRPC officiel, JPA/H2)   -> contrat-hotel
+    agence          serveur gRPC pour le comparateur ET client gRPC des hôtels      -> contrat-hotel, contrat-agence
+    comparateur     client gRPC Java sans Spring, avec une CLI                        -> contrat-agence
+
+  Les modules de processus ne dépendent jamais l'un de l'autre : ils ne partagent que des contrats.
+  Le parent Spring Boot fixe les versions de toute la pile (grpc-java 1.84.1, Protobuf 4.36.2,
+  io.github.ascopes:protobuf-maven-plugin 5.1.12), y compris pour le comparateur.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.3</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>fr.umontpellier.hai704i</groupId>
+  <artifactId>tp4-grpc</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>tp4-grpc</name>
+
+  <properties>
+    <java.version>17</java.version>
+  </properties>
+
+  <modules>
+    <module>contrat-hotel</module>
+    <module>contrat-agence</module>
+    <module>hotel</module>
+    <module>agence</module>
+    <module>comparateur</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>fr.umontpellier.hai704i</groupId>
+        <artifactId>contrat-hotel</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>fr.umontpellier.hai704i</groupId>
+        <artifactId>contrat-agence</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

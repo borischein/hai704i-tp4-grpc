@@ -1,0 +1,12 @@
+-> /hai704i.hotel.v1.Hotel/RechercherOffres  (unaire, deadline 10 s, texte clair)
+   requête : {"sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}}
+<- statut (+0.010 s) : UNAUTHENTICATED
+   description : identité de l'agence absente (métadonnées x-agence-id et x-agence-secret)
+
+-> /hai704i.hotel.v1.Hotel/RechercherOffres  (unaire, deadline 10 s, texte clair)
+   métadonnée x-agence-id: soleil
+   métadonnée x-agence-secret: secret-errone
+   requête : {"sejour": {"arrivee": {"year": 2027, "month": 1, "day": 15}, "depart": {"year": 2027, "month": 1, "day": 18}, "personnes": 2}}
+<- statut (+0.005 s) : UNAUTHENTICATED
+   description : agence inconnue ou secret invalide : soleil
+

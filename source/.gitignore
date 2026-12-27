@@ -1,0 +1,20 @@
+# Artefacts engendrés : jamais versionnés, reconstruits par « mvn clean package »
+target/
+*.class
+*.jar
+
+# Bases H2 des hôtels (une par hôtel, en fichier)
+donnees/
+*.mv.db
+*.trace.db
+
+# Photos reçues par le comparateur
+photos-recues/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

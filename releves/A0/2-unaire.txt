@@ -1,0 +1,5 @@
+-> /hai704i.bonjour.v1.Accueil/Saluer  (unaire, deadline 10 s, texte clair)
+   requête : {"prenom": "Ada"}
+<- réponse (+0.005 s) : {"message": "Bonjour, Ada !", "rang": 1}
+<- statut : OK
+
